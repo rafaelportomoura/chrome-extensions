@@ -28,3 +28,5 @@ _Avoid_: Sideload, dev install
 - [PIP Auto login](exts/pip-auto-login/GLOSSARY.md): signs in to PIP through Microsoft SSO
 - [Attachment Preview for Jira](exts/jira-attachment-preview/GLOSSARY.md): renders HTML and
   Markdown attachments in the Jira Cloud attachment viewer
+- [File Preview for Google Drive](exts/drive-file-preview/GLOSSARY.md): renders HTML, Markdown
+  and Excalidraw files in Google Drive's file viewer
