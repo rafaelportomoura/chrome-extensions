@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "File Preview for Google Drive",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Renders HTML, Markdown and Excalidraw files inside the Google Drive file viewer.",
   "permissions": ["storage"],
   "icons": {

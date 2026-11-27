@@ -127,12 +127,20 @@ export function mountControls(file: ViewerFile, handlers: ControlsHandlers): Con
   status.style.cssText = "color:#ffb3a8;max-width:24em;";
 
   root.append(status, toggle, openTab);
-  const { toolbarTop } = toolbarBounds(file);
+  // The toolbar is not inside the viewer's main area and stacks above it, so the controls go in
+  // the toolbar's own row, at its right end. Without a row they sit over the main area instead.
+  const row = toolbarRow(file);
   root.style.position = "absolute";
   root.style.right = "24px";
-  root.style.top = `${toolbarTop + 16}px`;
   root.style.zIndex = "2";
-  file.viewer.append(root);
+  if (row) {
+    root.style.top = "50%";
+    root.style.transform = "translateY(-50%)";
+    row.append(root);
+  } else {
+    root.style.top = `${FALLBACK_HEADER_HEIGHT + 16}px`;
+    file.viewer.append(root);
+  }
 
   const select = (active: HTMLButtonElement | null): void => {
     for (const element of [preview, source]) {
@@ -167,25 +175,31 @@ function downloadButton(file: ViewerFile): Element | null {
   return null;
 }
 
-/**
- * Where the toolbar sits, as offsets inside the viewer: the toolbar is the full-width row that
- * holds the download button, under the header; the Preview covers what is below it.
- */
-function toolbarBounds(file: ViewerFile): { toolbarTop: number; contentTop: number } {
-  const fallback = {
-    toolbarTop: FALLBACK_HEADER_HEIGHT,
-    contentTop: FALLBACK_HEADER_HEIGHT + FALLBACK_TOOLBAR_HEIGHT,
-  };
-  const viewerRect = file.viewer.getBoundingClientRect();
+/** The toolbar: the full-width row that holds the download button, under the header. */
+function toolbarRow(file: ViewerFile): HTMLElement | null {
+  const viewerWidth = file.viewer.getBoundingClientRect().width;
   let row = downloadButton(file)?.parentElement ?? null;
-  while (row && row !== file.viewer && row.getBoundingClientRect().width < viewerRect.width * 0.9) {
+  while (
+    row &&
+    row !== file.viewer.ownerDocument.body &&
+    row.getBoundingClientRect().width < viewerWidth * 0.9
+  ) {
     row = row.parentElement;
   }
-  if (!row || row === file.viewer) return fallback;
-  const rect = row.getBoundingClientRect();
-  const toolbarTop = rect.top - viewerRect.top;
-  const contentTop = rect.bottom - viewerRect.top;
-  return toolbarTop > 0 && contentTop > toolbarTop ? { toolbarTop, contentTop } : fallback;
+  if (!row || row === file.viewer.ownerDocument.body || row === file.viewer) return null;
+  if (row.ownerDocument.defaultView?.getComputedStyle(row).position === "static") {
+    row.style.position = "relative";
+    row.setAttribute(POSITIONED_ATTRIBUTE, "");
+  }
+  return row;
+}
+
+/** Where the Preview starts: the bottom of the toolbar, as an offset inside the viewer. */
+function contentTop(file: ViewerFile): number {
+  const row = toolbarRow(file);
+  if (!row) return FALLBACK_HEADER_HEIGHT + FALLBACK_TOOLBAR_HEIGHT;
+  const top = row.getBoundingClientRect().bottom - file.viewer.getBoundingClientRect().top;
+  return top > 0 ? top : FALLBACK_HEADER_HEIGHT + FALLBACK_TOOLBAR_HEIGHT;
 }
 
 /** Adds the element that holds the Preview, covering the viewer below its header. */
@@ -198,7 +212,7 @@ export function mountPreviewHost(file: ViewerFile): HTMLElement {
   }
   const host = doc.createElement("div");
   host.setAttribute(ADDED_ATTRIBUTE, "preview");
-  host.style.cssText = `position:absolute;left:0;right:0;bottom:0;top:${toolbarBounds(file).contentTop}px;z-index:1;background:#fff;`;
+  host.style.cssText = `position:absolute;left:0;right:0;bottom:0;top:${contentTop(file)}px;z-index:1;background:#fff;`;
   file.viewer.append(host);
   return host;
 }

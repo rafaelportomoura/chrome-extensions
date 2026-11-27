@@ -81,10 +81,39 @@ describe("mountControls", () => {
     return found;
   }
 
-  it("sits in the viewer, over the toolbar", () => {
-    const { controls, file } = mount();
+  it("sits in the toolbar's row when it is outside the viewer's main area", () => {
+    document.body.innerHTML = '<div class="row"><button aria-label="Download"></button></div>';
+    const row = document.querySelector<HTMLElement>(".row");
+    const main = document.createElement("div");
+    main.setAttribute("role", "main");
+    main.innerHTML = '<span class="a6Vetd">a.html</span><div role="document"><pre>x</pre></div>';
+    document.body.append(main);
+    const file = readViewer(document);
+    if (!file || !row) throw new Error("no viewer");
+    // jsdom has no layout: make the row count as full width.
+    row.getBoundingClientRect = () => ({ width: 1000, top: 0, bottom: 64 }) as DOMRect;
+    main.getBoundingClientRect = () => ({ width: 1000, top: 0, bottom: 800 }) as DOMRect;
+    const controls = mountControls(file, {
+      onPreview: vi.fn(),
+      onSource: vi.fn(),
+      onOpenTab: vi.fn(),
+    });
+    expect(controls.root.parentElement).toBe(row);
+    removeAdded(document);
+    expect(row.style.position).toBe("");
+  });
+
+  it("falls back to the viewer's area without a toolbar row", () => {
+    document.body.innerHTML =
+      '<div role="main"><span class="a6Vetd">a.html</span><div role="document"><pre>x</pre></div></div>';
+    const file = readViewer(document);
+    if (!file) throw new Error("no viewer");
+    const controls = mountControls(file, {
+      onPreview: vi.fn(),
+      onSource: vi.fn(),
+      onOpenTab: vi.fn(),
+    });
     expect(controls.root.parentElement).toBe(file.viewer);
-    expect(controls.root.style.position).toBe("absolute");
   });
 
   it("calls the handlers and marks the active side", () => {
