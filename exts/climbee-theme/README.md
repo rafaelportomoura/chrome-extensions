@@ -1,15 +1,15 @@
 # Climbee theme
 
 A Chrome theme in the Climbee brand: an Ink (Grafite) frame and toolbar, Bone (Cera) text and an
-outline Amber hexagon on the New Tab page background. It holds no code, only colors and one image.
+outline Amber hexagon around the Climbee logo on the New Tab page background. It holds no code, only colors and one image.
 
 ## How it works
 
 - `static/manifest.json` declares the theme colors, taken from the Climbee palette: frame `#161615`,
   toolbar `#2C2C2A`, text `#F5F4EF`, muted tab text `#8A8A83`, New Tab links `#FC9400`.
 - `static/images/ntp.png` (1920x1080) and `ntp@2x.png` (3840x2160) are the New Tab background,
-  rendered from `art/ntp.html`: one brand hexagon in outline, centered around the logo and search
-  box, and the "b" symbol small below it. The composition sits in the middle so it stays visible
+  rendered from `art/ntp.html`: one brand hexagon in outline, centered, with the primary Climbee
+  logo (`art/logo-primary.svg`, the brand asset) in its middle. The composition sits in the middle so it stays visible
   when the page is narrower, as with vertical tabs.
 - `pnpm --filter climbee-theme build` copies `static/` into `dist/`.
 

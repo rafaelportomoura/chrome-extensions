@@ -10,13 +10,12 @@
      width, including the narrower page left by vertical tabs. */
   .hex { width: 1000px; height: 1000px; left: 460px; top: 40px; }
   .hex path { fill: none; stroke: #fc9400; stroke-opacity: 0.7; stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-  /* Brand "b" symbol, small, centered under the hexagon. */
-  .b { width: 72px; height: 72px; left: 924px; bottom: 24px; }
-  .b path { fill: #f5f4ef; fill-opacity: 0.22; }
+  /* Primary logo (bicolor, for dark backgrounds), centered inside the hexagon. */
+  .logo { position: absolute; width: 440px; left: 740px; top: 540px; transform: translateY(-50%); }
 </style>
 </head>
 <body>
   <svg class="hex" viewBox="0 0 1080 1080" aria-hidden="true"><path d="M666.45,195.77h-252.91c-44.73,0-86.07,23.86-108.43,62.6l-126.45,219.03c-22.37,38.74-22.37,86.47,0,125.21l126.45,219.03c22.37,38.74,63.7,62.6,108.43,62.6h252.91c44.73,0,86.07-23.86,108.43-62.6l126.45-219.03c22.37-38.74,22.37-86.47,0-125.21l-126.45-219.03c-22.37-38.74-63.7-62.6-108.43-62.6Z"/></svg>
-  <svg class="b" viewBox="0 0 1080 1080" aria-hidden="true"><path d="M608.33,356.1c-13.85-1.9-27.97-3.08-42.72-3.08-2.18,0-4.36,0-6.54.14v609.04c2.59,0,5,.27,7.72.27,14.26,0,28.1-1.04,41.59-2.81V356.1h-.05Z"/><path d="M493.33,362.36c-15.16,4.35-29.01,10.24-41.59,17.71-2.68,1.54-4.99,3.35-7.58,4.98v546.99c12.94,7.43,26.92,13.72,42.22,18.7,2.18.77,4.63,1.27,6.95,1.9V362.36Z"/><path d="M378.51,447.5v.13V117.53h-156.04v831.04h156.18v-75,.13-426.25h-.14v.04h0Z"/><path d="M723.15,402.12c-4.5-3.22-8.99-6.29-13.71-9.37-11.44-7.2-23.25-13.31-35.41-18.57v567.51c12.44-5.25,24.52-11.41,36.05-18.57,4.5-2.81,8.86-5.75,13.08-8.83V402.12h-.01Z"/><path d="M838.01,584.68c-11.53-28.22-15.66-57.7-29.24-83.33-6.04-11.55-12.71-22.42-20.02-32.7v378.93c7.17-10.37,13.85-21.29,20.02-32.92,13.62-25.9,17.84-55.25,29.24-83.06,7.72-18.84,19.61-53.3,19.52-73.59-.14-20.25-11.94-54.62-19.52-73.46v.14h0Z"/></svg>
+  <img class="logo" src="logo-primary.svg" alt="Climbee">
 </body>
 </html>
