@@ -6,11 +6,12 @@
 <style>
   html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #20201f; }
   svg { position: absolute; overflow: visible; }
-  /* Brand hexagon, outline only, bleeding off the right edge so the search box stays calm. */
-  .hex { width: 1500px; height: 1500px; left: 1180px; top: -100px; }
-  .hex path { fill: none; stroke: #fc9400; stroke-opacity: 0.55; stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-  /* Brand "b" symbol, small, in the bottom-left corner. */
-  .b { width: 96px; height: 96px; left: 48px; bottom: 40px; }
+  /* Brand hexagon, outline only, centered so it frames the logo and search box at any window
+     width, including the narrower page left by vertical tabs. */
+  .hex { width: 1000px; height: 1000px; left: 460px; top: 40px; }
+  .hex path { fill: none; stroke: #fc9400; stroke-opacity: 0.7; stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  /* Brand "b" symbol, small, centered under the hexagon. */
+  .b { width: 72px; height: 72px; left: 924px; bottom: 24px; }
   .b path { fill: #f5f4ef; fill-opacity: 0.22; }
 </style>
 </head>

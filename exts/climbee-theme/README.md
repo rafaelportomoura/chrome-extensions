@@ -7,15 +7,16 @@ outline Amber hexagon on the New Tab page background. It holds no code, only col
 
 - `static/manifest.json` declares the theme colors, taken from the Climbee palette: frame `#161615`,
   toolbar `#2C2C2A`, text `#F5F4EF`, muted tab text `#8A8A83`, New Tab links `#FC9400`.
-- `static/images/ntp.png` is the New Tab background, 3840x2160, rendered from `art/ntp.html`: one
-  brand hexagon in outline bleeding off the right edge, the "b" symbol small in the bottom-left
-  corner, the center left calm for the search box and shortcuts.
+- `static/images/ntp.png` (1920x1080) and `ntp@2x.png` (3840x2160) are the New Tab background,
+  rendered from `art/ntp.html`: one brand hexagon in outline, centered around the logo and search
+  box, and the "b" symbol small below it. The composition sits in the middle so it stays visible
+  when the page is narrower, as with vertical tabs.
 - `pnpm --filter climbee-theme build` copies `static/` into `dist/`.
 
 ## Change the artwork
 
 Edit `art/ntp.html`, then run `pnpm --filter climbee-theme render` (needs Google Chrome in
-`/Applications`; pass another binary as an argument). The PNG is committed, so a plain build does
+`/Applications`; pass another binary as an argument). The PNGs are committed, so a plain build does
 not need Chrome.
 
 ## Limitations

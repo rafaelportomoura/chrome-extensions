@@ -1,11 +1,14 @@
 {
   "manifest_version": 3,
   "name": "Climbee",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Climbee brand theme: Ink frame and toolbar, Bone text, an Amber hexagon on the New Tab page.",
   "theme": {
     "images": {
-      "theme_ntp_background": "images/ntp.png"
+      "theme_ntp_background": {
+        "100_percent": "images/ntp.png",
+        "200_percent": "images/ntp@2x.png"
+      }
     },
     "colors": {
       "frame": [22, 22, 21],
