@@ -7,11 +7,21 @@ import { pathToFileURL } from "node:url";
 
 const chrome = process.argv[2] ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 
-execFileSync(chrome, [
-  "--headless",
-  "--hide-scrollbars",
-  "--force-device-scale-factor=2",
-  "--window-size=1920,1080",
-  `--screenshot=${resolve("static/images/ntp.png")}`,
-  pathToFileURL(resolve("art/ntp.html")).href,
-]);
+const output = resolve("static/images/ntp.png");
+
+// Headless Chrome on macOS logs harmless errors (certificates, display link, task policy) to
+// stderr; keep them hidden and let execFileSync surface them only when Chrome fails.
+execFileSync(
+  chrome,
+  [
+    "--headless",
+    "--hide-scrollbars",
+    "--force-device-scale-factor=2",
+    "--window-size=1920,1080",
+    `--screenshot=${output}`,
+    pathToFileURL(resolve("art/ntp.html")).href,
+  ],
+  { stdio: "pipe" },
+);
+
+console.log(`Rendered ${output}`);
