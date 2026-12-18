@@ -1,0 +1,12 @@
+{
+  "name": "climbee-theme",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.ts",
+    "render": "node render.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6"
+  }
+}

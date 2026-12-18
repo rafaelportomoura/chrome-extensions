@@ -11,6 +11,7 @@ locally with Chrome's "Load unpacked"; none is published to the Chrome Web Store
 | [`exts/pip-auto-login`](exts/pip-auto-login/)                   | PIP Auto login                | Signs in to PIP through Microsoft SSO: clicks "Sign in with Microsoft", picks the account, confirms "Stay signed in?". |
 | [`exts/jira-attachment-preview`](exts/jira-attachment-preview/) | Attachment Preview for Jira   | Renders HTML, Markdown and Excalidraw attachments in the Jira Cloud attachment viewer instead of their source code.    |
 | [`exts/drive-file-preview`](exts/drive-file-preview/)           | File Preview for Google Drive | Renders HTML, Markdown and Excalidraw files in the Google Drive file viewer instead of their source code.              |
+| [`exts/climbee-theme`](exts/climbee-theme/)                     | Climbee                       | Chrome theme in the Climbee brand: Graphite frame and toolbar, Bone text, an Amber hexagon on the New Tab page.        |
 
 Each extension folder has its own `README.md` (how it works, settings, limitations),
 `GLOSSARY.md` and `DESCRIPTION.md` (what it is, for sharing).

@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Climbee",
+  "version": "1.0.0",
+  "description": "Climbee brand theme: Ink frame and toolbar, Bone text, an Amber hexagon on the New Tab page.",
+  "theme": {
+    "images": {
+      "theme_ntp_background": "images/ntp.png"
+    },
+    "colors": {
+      "frame": [22, 22, 21],
+      "frame_inactive": [32, 32, 31],
+      "frame_incognito": [22, 22, 21],
+      "frame_incognito_inactive": [32, 32, 31],
+      "background_tab": [22, 22, 21],
+      "background_tab_inactive": [32, 32, 31],
+      "toolbar": [44, 44, 42],
+      "toolbar_text": [245, 244, 239],
+      "toolbar_button_icon": [245, 244, 239],
+      "tab_text": [245, 244, 239],
+      "tab_background_text": [138, 138, 131],
+      "tab_background_text_inactive": [138, 138, 131],
+      "bookmark_text": [207, 206, 199],
+      "omnibox_background": [22, 22, 21],
+      "omnibox_text": [245, 244, 239],
+      "ntp_background": [32, 32, 31],
+      "ntp_text": [245, 244, 239],
+      "ntp_link": [252, 148, 0],
+      "ntp_header": [252, 148, 0]
+    },
+    "properties": {
+      "ntp_background_alignment": "center",
+      "ntp_background_repeat": "no-repeat"
+    }
+  }
+}

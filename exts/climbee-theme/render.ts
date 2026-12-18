@@ -1,0 +1,17 @@
+// Renders art/ntp.html to static/images/ntp.png at 2x (3840x2160) with headless Chrome.
+// Run it after changing the artwork; the PNG is committed, so `pnpm build` does not need Chrome.
+// Usage: node render.ts [path-to-chrome]
+import { execFileSync } from "node:child_process";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+
+const chrome = process.argv[2] ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+
+execFileSync(chrome, [
+  "--headless",
+  "--hide-scrollbars",
+  "--force-device-scale-factor=2",
+  "--window-size=1920,1080",
+  `--screenshot=${resolve("static/images/ntp.png")}`,
+  pathToFileURL(resolve("art/ntp.html")).href,
+]);
